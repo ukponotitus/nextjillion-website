@@ -1,205 +1,31 @@
 import { FormEvent, ReactNode, useEffect, useMemo, useState } from "react";
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "framer-motion";
+import { Home } from "./Home";
 import {
-  AnimatePresence,
-  MotionConfig,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from "framer-motion";
-
-type IconName =
-  | "arrow"
-  | "spark"
-  | "code"
-  | "globe"
-  | "brain"
-  | "layers"
-  | "briefcase"
-  | "book"
-  | "clock"
-  | "signal"
-  | "play"
-  | "check"
-  | "search"
-  | "chevron"
-  | "mail"
-  | "menu"
-  | "close"
-  | "external"
-  | "compass"
-  | "users"
-  | "phone";
-
-function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
-  const paths: Record<IconName, ReactNode> = {
-    arrow: (
-      <>
-        <path d="M5 12h14" />
-        <path d="m13 6 6 6-6 6" />
-      </>
-    ),
-    spark: (
-      <>
-        <path d="m12 3-1.2 4.2a5 5 0 0 1-3.6 3.6L3 12l4.2 1.2a5 5 0 0 1 3.6 3.6L12 21l1.2-4.2a5 5 0 0 1 3.6-3.6L21 12l-4.2-1.2a5 5 0 0 1-3.6-3.6Z" />
-      </>
-    ),
-    code: (
-      <>
-        <path d="m8 9-3 3 3 3" />
-        <path d="m16 9 3 3-3 3" />
-        <path d="m14 5-4 14" />
-      </>
-    ),
-    globe: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
-      </>
-    ),
-    brain: (
-      <>
-        <path d="M9.5 4.5A3 3 0 0 0 5 7a3 3 0 0 0 0 5 3 3 0 0 0 2 5.5A3 3 0 0 0 12 20V5.5a2.5 2.5 0 0 0-2.5-1Z" />
-        <path d="M14.5 4.5A3 3 0 0 1 19 7a3 3 0 0 1 0 5 3 3 0 0 1-2 5.5A3 3 0 0 1 12 20M8 11h4M15 8v4" />
-      </>
-    ),
-    layers: (
-      <>
-        <path d="m12 3-9 5 9 5 9-5-9-5Z" />
-        <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
-      </>
-    ),
-    briefcase: (
-      <>
-        <rect x="3" y="7" width="18" height="13" rx="2" />
-        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" />
-      </>
-    ),
-    book: (
-      <>
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z" />
-        <path d="M8 8h8M8 12h6" />
-      </>
-    ),
-    clock: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" />
-      </>
-    ),
-    signal: (
-      <>
-        <path d="M5 20v-4M10 20v-8M15 20V8M20 20V4" />
-      </>
-    ),
-    play: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="m10 8 6 4-6 4Z" />
-      </>
-    ),
-    check: <path d="m5 12 4 4L19 6" />,
-    search: (
-      <>
-        <circle cx="11" cy="11" r="7" />
-        <path d="m20 20-4-4" />
-      </>
-    ),
-    chevron: <path d="m8 10 4 4 4-4" />,
-    mail: (
-      <>
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="m3 7 9 6 9-6" />
-      </>
-    ),
-    menu: (
-      <>
-        <path d="M4 7h16M4 12h16M4 17h16" />
-      </>
-    ),
-    close: (
-      <>
-        <path d="m6 6 12 12M18 6 6 18" />
-      </>
-    ),
-    external: (
-      <>
-        <path d="M15 4h5v5M14 10l6-6" />
-        <path d="M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6" />
-      </>
-    ),
-    compass: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="m15 9-2 4-4 2 2-4 4-2Z" />
-      </>
-    ),
-    users: (
-      <>
-        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-      </>
-    ),
-    phone: (
-      <>
-        <rect x="6" y="2" width="12" height="20" rx="2" />
-        <path d="M10 5h4M11 18h2" />
-      </>
-    ),
-  };
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {paths[name]}
-    </svg>
-  );
-}
-
-function Reveal({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const reduceMotion = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
-}
+  Button,
+  CONTACT_EMAIL,
+  CTA,
+  Hero,
+  Icon,
+  type IconName,
+  SectionHead,
+  WHATSAPP_DISPLAY,
+  serviceList,
+  whatsappLink,
+} from "./ui";
 
 const nav = [
   ["Home", "/"],
   ["About", "/about"],
-  ["Technology", "/technology"],
+  ["Services", "/services"],
   ["Products", "/products"],
   ["Academy", "/academy"],
   ["Contact", "/contact"],
 ];
 
-function Logo({ light = false }: { light?: boolean }) {
+function Logo() {
   return (
-    <a className={`logo ${light ? "logo-light" : ""}`} href="/" aria-label="Nextjillion home">
+    <a className="logo" href="/" aria-label="Nextjillion home">
       <img
         className="logo-symbol"
         src="/brand/nextjillion-icon.png"
@@ -209,29 +35,6 @@ function Logo({ light = false }: { light?: boolean }) {
       />
       <span className="logo-divider" aria-hidden="true" />
       <span>NEXTJILLION</span>
-    </a>
-  );
-}
-
-function Button({
-  href,
-  children,
-  secondary = false,
-  external = false,
-}: {
-  href: string;
-  children: ReactNode;
-  secondary?: boolean;
-  external?: boolean;
-}) {
-  return (
-    <a
-      href={href}
-      className={`button ${secondary ? "button-secondary" : ""}`}
-      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-    >
-      {children}
-      <Icon name={external ? "external" : "arrow"} size={18} />
     </a>
   );
 }
@@ -272,65 +75,6 @@ function Header({ path }: { path: string }) {
     </motion.header>
   );
 }
-
-function SectionHead({
-  eyebrow,
-  title,
-  copy,
-  center = false,
-}: {
-  eyebrow?: string;
-  title: string;
-  copy?: string;
-  center?: boolean;
-}) {
-  return (
-    <motion.div
-      className={`section-head ${center ? "center" : ""}`}
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-70px" }}
-      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      <h2>{title}</h2>
-      {copy && <p>{copy}</p>}
-    </motion.div>
-  );
-}
-
-const services = [
-  {
-    icon: "code" as IconName,
-    title: "Software Development",
-    text: "Scalable, dependable software tailored to the way your business works.",
-  },
-  {
-    icon: "globe" as IconName,
-    title: "Web Applications",
-    text: "Modern, responsive platforms that turn complex tasks into clear experiences.",
-  },
-  {
-    icon: "phone" as IconName,
-    title: "Mobile Applications",
-    text: "Thoughtful iOS and Android experiences built around how people work on the move.",
-  },
-  {
-    icon: "brain" as IconName,
-    title: "AI & Automation",
-    text: "Intelligent systems that reduce repetitive work and improve productivity.",
-  },
-  {
-    icon: "layers" as IconName,
-    title: "Digital Products",
-    text: "From early product thinking to useful, functional digital experiences.",
-  },
-  {
-    icon: "briefcase" as IconName,
-    title: "Business Solutions",
-    text: "Purpose-built technology for operational and organisational challenges.",
-  },
-];
 
 const courses = [
   {
@@ -460,217 +204,6 @@ const courseCategories = [
   },
 ];
 
-function TechVisual() {
-  return (
-    <motion.div
-      className="system-visual"
-      aria-label="Illustration of a production software delivery workspace"
-      initial={{ opacity: 0, x: 40, rotateY: -5 }}
-      animate={{ opacity: 1, x: 0, rotateY: 0 }}
-      transition={{ duration: 0.9, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div className="system-window">
-        <div className="system-bar">
-          <div className="window-controls">
-            <i />
-            <i />
-            <i />
-          </div>
-          <span>Delivery workspace</span>
-          <b>
-            <i /> Production ready
-          </b>
-        </div>
-        <div className="system-shell">
-          <aside>
-            <div className="system-logo">
-              <img src="/brand/nextjillion-icon.png" alt="" />
-            </div>
-            {["Overview", "Architecture", "Experience", "Delivery"].map((item, index) => (
-              <span className={index === 1 ? "selected" : ""} key={item}>
-                <i />
-                {item}
-              </span>
-            ))}
-          </aside>
-          <div className="system-main">
-            <div className="system-heading">
-              <div>
-                <small>CLIENT PLATFORM / ARCHITECTURE</small>
-                <strong>Production blueprint</strong>
-              </div>
-              <span>v1.0</span>
-            </div>
-            <div className="system-modules">
-              {[
-                ["01", "Experience layer", "Web · Mobile · Dashboard"],
-                ["02", "Service layer", "API · Authentication · Logic"],
-                ["03", "Intelligence", "AI workflows · Automation"],
-                ["04", "Data foundation", "Secure · Structured · Scalable"],
-              ].map(([number, title, text], index) => (
-                <motion.div
-                  key={title}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.55 + index * 0.09 }}
-                >
-                  <span>{number}</span>
-                  <i>
-                    <b />
-                    <b />
-                    <b />
-                  </i>
-                  <strong>{title}</strong>
-                  <small>{text}</small>
-                </motion.div>
-              ))}
-            </div>
-            <div className="system-release">
-              <div className="release-ring">
-                <span>96</span>
-              </div>
-              <div>
-                <small>DELIVERY READINESS</small>
-                <strong>Quality gates passed</strong>
-                <p>Design system · Accessibility · Security · Performance</p>
-              </div>
-              <span className="release-status">Ready</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <motion.div
-        className="mobile-preview"
-        initial={{ opacity: 0, y: 35, rotate: 3 }}
-        animate={{ opacity: 1, y: 0, rotate: 0 }}
-        transition={{ duration: 0.8, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="mobile-speaker" />
-        <div className="mobile-app-head">
-          <div className="mobile-app-logo">
-            <img src="/brand/nextjillion-icon.png" alt="" />
-          </div>
-          <span>
-            <small>MOBILE WORKSPACE</small>
-            <b>Project overview</b>
-          </span>
-          <i />
-        </div>
-        <div className="mobile-highlight">
-          <small>PRODUCT EXPERIENCE</small>
-          <strong>Work that moves with you.</strong>
-          <span>
-            View activity <Icon name="arrow" size={11} />
-          </span>
-        </div>
-        <div className="mobile-actions">
-          <div>
-            <Icon name="check" size={14} />
-            <span>
-              <b>Approvals</b>
-              <small>Review items</small>
-            </span>
-          </div>
-          <div>
-            <Icon name="signal" size={14} />
-            <span>
-              <b>Insights</b>
-              <small>View progress</small>
-            </span>
-          </div>
-        </div>
-        <div className="mobile-activity">
-          <span>Recent activity</span>
-          <i />
-          <i />
-          <i />
-        </div>
-        <div className="mobile-nav">
-          <b />
-          <i />
-          <i />
-          <i />
-        </div>
-      </motion.div>
-      <motion.div
-        className="system-float system-float-top"
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <Icon name="check" size={15} />
-        <span>
-          <small>Interface system</small>
-          <b>24 components aligned</b>
-        </span>
-      </motion.div>
-      <motion.div
-        className="system-float system-float-bottom"
-        animate={{ y: [0, 7, 0] }}
-        transition={{ duration: 4.6, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
-      >
-        <span className="pulse-dot" />
-        <span>
-          <small>Deployment</small>
-          <b>All systems operational</b>
-        </span>
-      </motion.div>
-    </motion.div>
-  );
-}
-
-function Hero({
-  eyebrow,
-  title,
-  text,
-  children,
-  visual = true,
-}: {
-  eyebrow?: string;
-  title: string;
-  text: string;
-  children?: ReactNode;
-  visual?: boolean;
-}) {
-  return (
-    <section className={`hero ${visual ? "" : "simple-hero"}`}>
-      <div className="container hero-grid">
-        <motion.div
-          className="hero-copy"
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-          <h1>{title}</h1>
-          <p>{text}</p>
-          {children && <div className="hero-actions">{children}</div>}
-        </motion.div>
-        {visual && <TechVisual />}
-      </div>
-    </section>
-  );
-}
-
-function ServiceCard({ item, numbered }: { item: (typeof services)[0]; numbered?: string }) {
-  return (
-    <motion.article
-      className="service-card"
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.55 }}
-      whileHover={{ y: -6 }}
-    >
-      <div className="service-icon">{numbered || <Icon name={item.icon} />}</div>
-      <h3>{item.title}</h3>
-      <p>{item.text}</p>
-      <a href="/technology">
-        Learn more <Icon name="arrow" size={16} />
-      </a>
-    </motion.article>
-  );
-}
-
 function CourseCard({ course }: { course: (typeof courses)[0] }) {
   return (
     <motion.article
@@ -749,47 +282,41 @@ function MindraPanel({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function CTA() {
+function WhatsAppButton() {
   return (
-    <section className="cta-section">
-      <div className="container cta-inner">
-        <div>
-          <span className="eyebrow light">Take the next step</span>
-          <h2>Have an idea? Let’s build something meaningful.</h2>
-          <p>
-            Whether you need a technology partner or want to develop your skills, we’re ready to
-            help you move forward.
-          </p>
-        </div>
-        <div className="cta-actions">
-          <Button href="/contact">Discuss a project</Button>
-          <Button href="/academy" secondary>
-            Explore courses
-          </Button>
-        </div>
-      </div>
-    </section>
+    <a
+      className="whatsapp-float"
+      href={whatsappLink("Hello Nextjillion, I’d like to make an enquiry.")}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Chat with Nextjillion on WhatsApp"
+    >
+      <Icon name="phone" size={18} />
+      <span>WhatsApp us</span>
+    </a>
   );
 }
 
 function Footer() {
   return (
     <footer>
+      <div className="footer-glow" aria-hidden="true" />
       <div className="container">
         <div className="footer-main">
           <div className="footer-brand">
-            <Logo light />
-            <p>
-              Building digital products, developing software solutions and equipping people with
-              practical technology skills.
-            </p>
+            <Logo />
+            <p>We build technology and teach the skills behind it.</p>
+            <a className="footer-top" href="#top" aria-label="Back to the top">
+              <Icon name="chevron" size={22} />
+            </a>
           </div>
           <div>
             <h4>Company</h4>
             <a href="/about">About</a>
+            <a href="/services">Services</a>
             <a href="/technology">Technology</a>
+            <a href="/real-estate">For real estate</a>
             <a href="/products">Products</a>
-            <a href="/contact">Contact</a>
           </div>
           <div>
             <h4>Academy</h4>
@@ -800,11 +327,17 @@ function Footer() {
             <a href="/academy/categories/digital-marketing">Digital marketing</a>
           </div>
           <div>
-            <h4>Product</h4>
-            <a href="https://mindra.online" target="_blank" rel="noreferrer">
-              Mindra ↗
+            <h4>Contact</h4>
+            <a
+              href={whatsappLink("Hello Nextjillion, I’d like to make an enquiry.")}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {WHATSAPP_DISPLAY}
             </a>
-            <h4 className="footer-sub">Address</h4>
+            <a className="footer-email" href={`mailto:${CONTACT_EMAIL}`}>
+              {CONTACT_EMAIL}
+            </a>
             <span>Okada Junction, Katampe1 Mpape, Amac, Abuja, FCT</span>
           </div>
         </div>
@@ -820,256 +353,6 @@ function Footer() {
   );
 }
 
-function Home() {
-  return (
-    <>
-      <Hero
-        eyebrow="Software · AI · Digital Products · Technology Education"
-        title="We build digital products people trust and businesses rely on."
-        text="From custom software and AI-powered products to practical online courses, Nextjillion helps businesses build better technology and people develop the skills to build what comes next."
-      >
-        <Button href="/contact">Discuss your project</Button>
-        <Button href="/academy" secondary>
-          Explore courses
-        </Button>
-      </Hero>
-      <section className="delivery-strip" aria-label="Core delivery capabilities">
-        <div className="container">
-          {[
-            ["01", "Product strategy"],
-            ["02", "UI & UX design"],
-            ["03", "Web & mobile apps"],
-            ["04", "Full-stack engineering"],
-            ["05", "AI & automation"],
-          ].map(([number, label]) => (
-            <div key={label}>
-              <span>{number}</span>
-              <b>{label}</b>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="intro-section">
-        <div className="container intro-grid">
-          <span className="section-index">01 — WHY WE EXIST</span>
-          <Reveal>
-            <h2>
-              Serious engineering.
-              <br />
-              Thoughtful experiences.
-            </h2>
-            <p>
-              Good software is more than working code. It is a clear product experience, a sound
-              technical foundation and a system your organisation can operate with confidence.
-            </p>
-            <p>
-              We bring strategy, interface design and engineering into one delivery process—so every
-              decision connects back to the people using the product and the business behind it.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-      <section className="section delivery-standard">
-        <div className="container">
-          <div className="delivery-standard-head">
-            <SectionHead
-              eyebrow="A higher delivery standard"
-              title="Built with the discipline your project deserves."
-              copy="Our process is designed to make complexity visible, decisions deliberate and delivery accountable."
-            />
-            <span className="standard-mark">NEXT / SYSTEMS / 01</span>
-          </div>
-          <div className="standard-grid">
-            {[
-              [
-                "Product clarity",
-                "We define the problem, user flows and success criteria before complexity becomes expensive.",
-                "Discovery · Scope · Roadmap",
-              ],
-              [
-                "Interface quality",
-                "We design coherent, accessible experiences backed by reusable systems—not disconnected screens.",
-                "UX · UI · Design systems",
-              ],
-              [
-                "Engineering confidence",
-                "We structure software for security, maintainability and the realities of long-term operation.",
-                "Architecture · QA · Handover",
-              ],
-            ].map(([title, text, meta], index) => (
-              <motion.article
-                key={title}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.65, delay: index * 0.1 }}
-              >
-                <span>0{index + 1}</span>
-                <div className="standard-diagram">
-                  <i />
-                  <i />
-                  <i />
-                  <b />
-                </div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <small>{meta}</small>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="section soft" id="divisions">
-        <div className="container">
-          <SectionHead
-            eyebrow="One company, two connected strengths"
-            title="Built to create. Built to teach."
-            copy="Our divisions work together around a shared belief: technology creates the most value when people can build it, understand it and use it well."
-          />
-          <div className="division-grid">
-            <article className="division-card technology">
-              <div className="division-top">
-                <span>01</span>
-                <Icon name="code" size={30} />
-              </div>
-              <h3>
-                Nextjillion
-                <br />
-                Technologies
-              </h3>
-              <p>
-                We design and build software, digital products and intelligent solutions that help
-                businesses work smarter and grow.
-              </p>
-              <ul>
-                {[
-                  "Software development",
-                  "Web applications",
-                  "Mobile applications",
-                  "AI and automation",
-                  "Digital product development",
-                  "Business technology solutions",
-                ].map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-              <Button href="/technology" secondary>
-                Explore technology
-              </Button>
-            </article>
-            <article className="division-card academy">
-              <div className="division-top">
-                <span>02</span>
-                <Icon name="book" size={30} />
-              </div>
-              <h3>
-                Nextjillion
-                <br />
-                Academy
-              </h3>
-              <p>
-                Practical online education that helps people develop relevant skills, build real
-                projects and grow professionally.
-              </p>
-              <ul>
-                {[
-                  "Software development courses",
-                  "Artificial intelligence",
-                  "Web development",
-                  "Digital skills",
-                  "Project-based learning",
-                ].map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-              <Button href="/academy" secondary>
-                Explore academy
-              </Button>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <SectionHead
-            eyebrow="Technology capabilities"
-            title="From ideas to working technology."
-            copy="We combine clear thinking, strong engineering and practical delivery to build technology that works in the real world."
-          />
-          <div className="services-grid">
-            {services.map((x, i) => (
-              <ServiceCard item={x} key={x.title} numbered={`0${i + 1}`} />
-            ))}
-          </div>
-          <div className="section-action">
-            <Button href="/contact">Discuss a project</Button>
-          </div>
-        </div>
-      </section>
-      <section className="section dark-section">
-        <div className="container">
-          <SectionHead
-            eyebrow="Featured product"
-            title="Products built by Nextjillion."
-            copy="We develop digital products that solve practical problems and create lasting value."
-          />
-          <MindraPanel compact />
-        </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <div className="split-head">
-            <SectionHead
-              eyebrow="Nextjillion Academy"
-              title="Learn the skills. Build the future."
-              copy="Practical technology education for people who want to learn, build and grow."
-            />
-            <Button href="/academy" secondary>
-              Explore all courses
-            </Button>
-          </div>
-          <div className="prototype-note">
-            Prototype catalogue · Course details are editable sample content
-          </div>
-          <div className="course-grid">
-            {courses.slice(0, 3).map((c) => (
-              <CourseCard key={c.slug} course={c} />
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="section soft">
-        <div className="container">
-          <SectionHead
-            eyebrow="Why Nextjillion"
-            title="More than technology. A commitment to progress."
-            center
-          />
-          <div className="values-grid">
-            {[
-              ["spark", "Practical Innovation", "Solutions grounded in real problems."],
-              [
-                "code",
-                "Technical Excellence",
-                "Quality engineering and thoughtful implementation.",
-              ],
-              ["book", "Continuous Learning", "People and technology should keep evolving."],
-              ["compass", "Future-Focused", "Built for adaptability and long-term value."],
-            ].map(([icon, title, text]) => (
-              <div className="value-card" key={title}>
-                <Icon name={icon as IconName} />
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      <CTA />
-    </>
-  );
-}
-
 function About() {
   const values = [
     ["Innovation", "Explore better ways to solve real problems."],
@@ -1082,14 +365,14 @@ function About() {
   return (
     <>
       <Hero
-        eyebrow="About Nextjillion"
-        title="Building what comes next."
+        shape="logo"
+        title="Building"
+        accent="what comes next."
         text="Nextjillion exists to build useful technology, develop innovative digital products and help people become active participants in the evolving digital economy."
       />
       <section className="section">
         <div className="container story-grid">
           <div>
-            <span className="eyebrow">Our story</span>
             <h2>
               Two connected ideas.
               <br />
@@ -1133,7 +416,7 @@ function About() {
       </section>
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow="What guides us" title="Values for work that matters." />
+          <SectionHead title="Values for work that matters." />
           <div className="value-list">
             {values.map(([a, b], i) => (
               <div key={a}>
@@ -1148,14 +431,13 @@ function About() {
       <section className="section architecture">
         <div className="container">
           <SectionHead
-            eyebrow="Our brand architecture"
             title="Designed to grow without losing focus."
             copy="One parent brand connects our technology capabilities, owned products and practical education."
             center
           />
           <div className="arch-map">
             <div className="arch-root">
-              <Logo light />
+              <Logo />
               <span>Building Technology. Developing People.</span>
             </div>
             <div className="arch-lines" />
@@ -1177,6 +459,196 @@ function About() {
               </article>
             </div>
           </div>
+        </div>
+      </section>
+      <CTA />
+    </>
+  );
+}
+
+function Services() {
+  const [openId, setOpenId] = useState(
+    () =>
+      serviceList.find((service) => `#${service.id}` === window.location.hash)?.id ??
+      serviceList[0].id,
+  );
+  useEffect(() => {
+    let timer = 0;
+    const show = () => {
+      const id = window.location.hash.slice(1);
+      if (!serviceList.some((service) => service.id === id)) return;
+      setOpenId(id);
+      // Wait for the row to finish opening before moving to it.
+      window.clearTimeout(timer);
+      timer = window.setTimeout(
+        () => document.getElementById(id)?.scrollIntoView({ behavior: "instant" }),
+        600,
+      );
+    };
+    show();
+    window.addEventListener("hashchange", show);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", show);
+    };
+  }, []);
+  return (
+    <>
+      <section className="services-hero">
+        <div className="container services-hero-grid">
+          <motion.div
+            className="hero-copy"
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <h1>
+              What does your <span className="accent">business need?</span>
+            </h1>
+            <p>
+              We build websites, software and apps, and we help you get customers and train your
+              team.
+            </p>
+            <div className="hero-actions">
+              <Button
+                href={whatsappLink("Hello Nextjillion, I’d like to discuss a service.")}
+                external
+              >
+                Chat on WhatsApp
+              </Button>
+              <Button href="#services" secondary>
+                See all services
+              </Button>
+            </div>
+          </motion.div>
+          <motion.figure
+            className="services-work"
+            initial={{ opacity: 0, y: 48 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <img
+              className="services-work-desktop"
+              src="/brand/demo-property-desktop.webp"
+              width="1600"
+              height="1000"
+              alt="Demo property website on a computer: a house at dusk with a search box and prices"
+            />
+            <motion.img
+              className="services-work-phone"
+              src="/brand/demo-property-phone.webp"
+              width="520"
+              height="1040"
+              alt="The same demo website on a phone, showing one house and its price"
+              initial={{ opacity: 0, y: 60 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            />
+            <figcaption>
+              A demo property website we built. The houses and prices are samples.
+            </figcaption>
+          </motion.figure>
+        </div>
+      </section>
+      <section className="section services-section" id="services">
+        <div className="container">
+          <SectionHead
+            title="Choose the problem you want to fix."
+            copy="Open one to see what we do and what you get."
+          />
+          <div className="need-list">
+            {serviceList.map((service) => {
+              const open = openId === service.id;
+              return (
+                <article
+                  className={`need ${open ? "is-open" : ""}`}
+                  id={service.id}
+                  key={service.id}
+                >
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      aria-controls={`${service.id}-details`}
+                      onClick={() => setOpenId(open ? "" : service.id)}
+                    >
+                      <span className="need-title">{service.title}</span>
+                      <span className="need-quote">{service.need}</span>
+                      <Icon name="chevron" size={22} />
+                    </button>
+                  </h3>
+                  <div className="need-details" id={`${service.id}-details`} inert={!open}>
+                    <div>
+                      <div className="need-body">
+                        <div>
+                          <p>{service.text}</p>
+                          <div className="need-actions">
+                            <Button
+                              href={whatsappLink(`Hello Nextjillion, ${service.ask}`)}
+                              external
+                            >
+                              Ask about this
+                            </Button>
+                            {service.id === "training" && (
+                              <Button href="/academy" secondary>
+                                See the courses
+                              </Button>
+                            )}
+                          </div>
+                        </div>
+                        <div>
+                          <h4>What you get</h4>
+                          <ul>
+                            {service.gets.map((item) => (
+                              <li key={item}>
+                                <Icon name="check" size={18} />
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+      <section className="section soft">
+        <div className="container services-estate">
+          <h2>Do you sell or rent property?</h2>
+          <div>
+            <p>
+              We have one package for real estate companies: a property website, WhatsApp enquiries,
+              a follow-up list and a monthly report.
+            </p>
+            <Button href="/real-estate">See the real estate package</Button>
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <SectionHead title="How we start" />
+          <ol className="services-steps">
+            {[
+              ["Tell us the problem", "Send a WhatsApp message or fill in the contact form."],
+              ["Agree the work and price", "You get both in writing before we begin."],
+              ["See it as we build", "You check the work and ask for changes before it goes live."],
+            ].map(([title, text], i) => (
+              <motion.li
+                key={title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.55, delay: i * 0.1 }}
+              >
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </motion.li>
+            ))}
+          </ol>
         </div>
       </section>
       <CTA />
@@ -1220,16 +692,19 @@ function Technology() {
   return (
     <>
       <Hero
-        eyebrow="Nextjillion Technologies"
-        title="We turn ideas into technology."
+        shape="code"
+        title="We turn ideas"
+        accent="into technology."
         text="From web and mobile applications to AI-powered systems, we help organisations transform ideas and operational challenges into useful digital solutions."
       >
         <Button href="/contact">Discuss your project</Button>
+        <Button href="/real-estate" secondary>
+          For real estate companies
+        </Button>
       </Hero>
       <section className="section">
         <div className="container">
           <SectionHead
-            eyebrow="Capabilities"
             title="Technology built around real needs."
             copy="We work from the problem outward, bringing product thinking, design and engineering together."
           />
@@ -1253,7 +728,6 @@ function Technology() {
       <section className="section process-section">
         <div className="container">
           <SectionHead
-            eyebrow="How we work"
             title="A clear path from problem to product."
             copy="A collaborative process designed to reduce uncertainty, maintain momentum and create better outcomes."
           />
@@ -1280,18 +754,85 @@ function Technology() {
   );
 }
 
+function RealEstate() {
+  const enquiry = whatsappLink(
+    "Hello Nextjillion, I run a real estate company and I’d like to see a demo.",
+  );
+  return (
+    <>
+      <Hero
+        shape="house"
+        title="Never lose"
+        accent="a property enquiry."
+        text="We set up a property listing website, WhatsApp enquiry capture and a simple monthly report, so you can see every enquiry and follow it up."
+      >
+        <Button href={enquiry} external>
+          Ask for a demo
+        </Button>
+        <Button href="/contact" secondary>
+          Send an enquiry
+        </Button>
+      </Hero>
+      <section className="section">
+        <div className="container">
+          <SectionHead
+            title="One setup, from listing to follow-up."
+            copy="Everything is set up for you and explained to your team."
+          />
+          <div className="detailed-services">
+            {[
+              [
+                "Property listing website",
+                "Your properties with photos, price, location and a clear way to enquire on each one.",
+                "globe",
+              ],
+              [
+                "WhatsApp enquiry capture",
+                "Buyers message you from a listing, and the message says which property they want.",
+                "phone",
+              ],
+              [
+                "Follow-up list",
+                "Enquiries kept in one place, so your team knows who still needs a reply.",
+                "check",
+              ],
+              [
+                "Monthly lead report",
+                "See how many enquiries came in, where they came from and which properties drew interest.",
+                "signal",
+              ],
+            ].map(([title, text, icon], i) => (
+              <article key={title}>
+                <span>0{i + 1}</span>
+                <div className="detail-icon">
+                  <Icon name={icon as IconName} size={28} />
+                </div>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <CTA />
+    </>
+  );
+}
+
 function Products() {
   return (
     <>
       <Hero
-        eyebrow="Nextjillion Products"
-        title="Technology products designed to solve real problems."
+        shape="play"
+        title="Technology products"
+        accent="that solve real problems."
         text="We develop and operate digital products that make useful technology more accessible and practical."
       />
       <section className="section">
         <div className="container">
           <SectionHead
-            eyebrow="Featured product"
             title="Meet Mindra."
             copy="A focused AI workspace for turning ideas and source material into content ready for the channels that matter."
           />
@@ -1300,10 +841,7 @@ function Products() {
       </section>
       <section className="section soft">
         <div className="container product-features">
-          <SectionHead
-            eyebrow="What it helps you do"
-            title="Create once. Repurpose intelligently."
-          />
+          <SectionHead title="Create once. Repurpose intelligently." />
           <div>
             {[
               ["spark", "Create with AI", "Generate captions, ideas and useful social content."],
@@ -1351,8 +889,9 @@ function Academy() {
   return (
     <>
       <Hero
-        eyebrow="Nextjillion Academy"
-        title="Build skills that move you forward."
+        shape="cap"
+        title="Build skills"
+        accent="that move you forward."
         text="Learn technology through practical courses designed to help you understand concepts, develop useful skills and build real-world projects."
       >
         <Button href="#catalogue">Explore courses</Button>
@@ -1360,7 +899,6 @@ function Academy() {
       <section className="section" id="catalogue">
         <div className="container">
           <SectionHead
-            eyebrow="Learning areas"
             title="Choose a direction. Build practical ability."
             copy="Each learning area has its own page, giving every discipline room for focused courses and future learning paths."
           />
@@ -1378,7 +916,6 @@ function Academy() {
           </div>
           <div className="split-head">
             <SectionHead
-              eyebrow="Course catalogue"
               title="Find your next learning path."
               copy="Prototype courses below demonstrate the catalogue experience and can be replaced when final course content is supplied."
             />
@@ -1416,7 +953,7 @@ function Academy() {
       </section>
       <section className="section dark-section benefits">
         <div className="container">
-          <SectionHead eyebrow="Why learn with us" title="Learning designed for doing." />
+          <SectionHead title="Learning designed for doing." />
           <div className="benefit-grid">
             {[
               "Practical, project-based learning",
@@ -1456,7 +993,6 @@ function CategoryPage({ slug }: { slug: string }) {
             <div className="category-hero-icon">
               <Icon name={category.icon} size={34} />
             </div>
-            <span className="eyebrow">Learning area</span>
             <h1>{category.name}</h1>
             <p>{category.description}</p>
             <Button href="#category-courses">Browse courses</Button>
@@ -1466,7 +1002,6 @@ function CategoryPage({ slug }: { slug: string }) {
       <section className="section" id="category-courses">
         <div className="container">
           <SectionHead
-            eyebrow={`${categoryCourses.length} prototype ${categoryCourses.length === 1 ? "course" : "courses"}`}
             title={`Learn ${category.name.toLowerCase()} by building.`}
             copy="These editable course pages demonstrate how this learning area can grow as final curriculum and instructor details are supplied."
           />
@@ -1485,7 +1020,7 @@ function CategoryPage({ slug }: { slug: string }) {
       </section>
       <section className="section soft">
         <div className="container">
-          <SectionHead eyebrow="Explore more" title="Other learning areas." />
+          <SectionHead title="Other learning areas." />
           <div className="category-link-row">
             {courseCategories
               .filter((item) => item.slug !== slug)
@@ -1542,7 +1077,6 @@ function CourseDetail({ slug }: { slug: string }) {
           </div>
           <div className="course-hero-grid">
             <div>
-              <span className="eyebrow">{course.category} · Sample course</span>
               <h1>{course.title}</h1>
               <p>
                 {course.desc} This page is an editable prototype until final curriculum and
@@ -1576,7 +1110,7 @@ function CourseDetail({ slug }: { slug: string }) {
       <section className="section">
         <div className="container course-layout">
           <main>
-            <SectionHead eyebrow="Course overview" title="What you’ll learn." />
+            <SectionHead title="What you’ll learn." />
             <p>
               This sample course is structured to turn foundational understanding into practical
               ability through guided exercises and a complete project.
@@ -1595,7 +1129,7 @@ function CourseDetail({ slug }: { slug: string }) {
               ))}
             </div>
             <div className="curriculum">
-              <SectionHead eyebrow="Curriculum" title="Course modules." />
+              <SectionHead title="Course modules." />
               <div>
                 {modules.map((m, i) => (
                   <article key={m[0]} className={open === i ? "open" : ""}>
@@ -1644,7 +1178,7 @@ function CourseDetail({ slug }: { slug: string }) {
       </section>
       <section className="section soft">
         <div className="container">
-          <SectionHead eyebrow="Keep learning" title="Related sample courses." />
+          <SectionHead title="Related sample courses." />
           <div className="course-grid">
             {courses
               .filter((c) => c.slug !== course.slug)
@@ -1660,7 +1194,7 @@ function CourseDetail({ slug }: { slug: string }) {
 }
 
 function Contact() {
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "whatsapp" | "email" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -1676,14 +1210,33 @@ function Contact() {
       setStatus("error");
       return;
     }
-    setStatus("loading");
-    window.setTimeout(() => setStatus("success"), 900);
+    const value = (key: string) => String(form.get(key) || "").trim();
+    const body = [
+      `Name: ${value("name")}`,
+      `Email: ${value("email")}`,
+      value("organisation") ? `Organisation: ${value("organisation")}` : null,
+      `Enquiry type: ${value("type")}`,
+      `Subject: ${value("subject")}`,
+      "",
+      value("message"),
+    ]
+      .filter((line) => line !== null)
+      .join("\n");
+    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    if (submitter?.value === "email") {
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(value("subject"))}&body=${encodeURIComponent(body)}`;
+      setStatus("email");
+    } else {
+      window.open(whatsappLink(body), "_blank", "noopener");
+      setStatus("whatsapp");
+    }
   }
   return (
     <>
       <Hero
-        eyebrow="Contact Nextjillion"
-        title="Let’s create something meaningful."
+        shape="chat"
+        title="Let’s create"
+        accent="something meaningful."
         text="Whether you’re looking to build a software solution, explore a partnership or learn with Nextjillion Academy, we’d like to hear from you."
       />
       <section className="section contact-section">
@@ -1722,13 +1275,31 @@ function Contact() {
           </div>
           <div className="contact-grid" id="contact-form">
             <div>
-              <span className="eyebrow">Send an enquiry</span>
               <h2>Tell us what you’re thinking.</h2>
               <p>
-                Share a little about what you want to build, learn or explore. This prototype form
-                demonstrates validation and submission states; backend delivery will be connected
-                later.
+                Tell us what you want to build, learn or explore. Your message opens in WhatsApp or
+                your email app, ready for you to send.
               </p>
+              <div className="contact-note">
+                <Icon name="phone" />
+                <div>
+                  <b>WhatsApp</b>
+                  <a
+                    href={whatsappLink("Hello Nextjillion, I’d like to make an enquiry.")}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {WHATSAPP_DISPLAY}
+                  </a>
+                </div>
+              </div>
+              <div className="contact-note">
+                <Icon name="mail" />
+                <div>
+                  <b>Email</b>
+                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                </div>
+              </div>
               <div className="contact-note">
                 <Icon name="compass" />
                 <div>
@@ -1749,9 +1320,10 @@ function Contact() {
                   <option value="" disabled>
                     Select an enquiry type
                   </option>
-                  <option>Software Development</option>
-                  <option>AI and Automation</option>
-                  <option>Academy and Courses</option>
+                  {serviceList.map((service) => (
+                    <option key={service.id}>{service.title}</option>
+                  ))}
+                  <option>Real Estate Package</option>
                   <option>Partnership</option>
                   <option>General Enquiry</option>
                 </select>
@@ -1763,21 +1335,22 @@ function Contact() {
                 <textarea name="message" rows={5} placeholder="How can we help?" />
                 {errors.message && <small>{errors.message}</small>}
               </label>
-              <button
-                className="submit-button"
-                disabled={status === "loading" || status === "success"}
-              >
-                {status === "loading"
-                  ? "Sending…"
-                  : status === "success"
-                    ? "Message ready"
-                    : "Send enquiry"}
-                <Icon name={status === "success" ? "check" : "arrow"} size={18} />
-              </button>
-              {status === "success" && (
-                <div className="form-success">
-                  Thank you. This prototype has validated your message successfully. Backend
-                  delivery will be connected later.
+              <div className="submit-row">
+                <button className="submit-button" type="submit" value="whatsapp">
+                  Send on WhatsApp
+                  <Icon name="phone" size={18} />
+                </button>
+                <button className="submit-button submit-secondary" type="submit" value="email">
+                  Send by email
+                  <Icon name="mail" size={18} />
+                </button>
+              </div>
+              {(status === "whatsapp" || status === "email") && (
+                <div className="form-success" role="status">
+                  {status === "whatsapp"
+                    ? "Your message is ready in WhatsApp. Press send there to reach us."
+                    : "Your message is ready in your email app. Press send there to reach us."}{" "}
+                  If nothing opened, message {WHATSAPP_DISPLAY} or email {CONTACT_EMAIL}.
                 </div>
               )}
               {status === "error" && Object.keys(errors).length > 0 && (
@@ -1836,11 +1409,13 @@ function App() {
     }
     const pageName = path.startsWith("/academy/courses/")
       ? "Course Details"
-      : path
-          .split("/")
-          .filter(Boolean)
-          .map((part) => part[0].toUpperCase() + part.slice(1))
-          .join(" · ");
+      : path === "/real-estate"
+        ? "For Real Estate Companies"
+        : path
+            .split("/")
+            .filter(Boolean)
+            .map((part) => part[0].toUpperCase() + part.slice(1))
+            .join(" · ");
     document.title = `${pageName} — Nextjillion`;
   }, [path]);
   useEffect(() => {
@@ -1869,7 +1444,9 @@ function App() {
   let page: ReactNode;
   if (path === "/") page = <Home />;
   else if (path === "/about") page = <About />;
+  else if (path === "/services") page = <Services />;
   else if (path === "/technology") page = <Technology />;
+  else if (path === "/real-estate") page = <RealEstate />;
   else if (path === "/products") page = <Products />;
   else if (path === "/academy") page = <Academy />;
   else if (path.startsWith("/academy/courses/"))
@@ -1894,6 +1471,7 @@ function App() {
         </motion.main>
       </AnimatePresence>
       <Footer />
+      <WhatsAppButton />
     </MotionConfig>
   );
 }
