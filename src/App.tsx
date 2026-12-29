@@ -7,6 +7,7 @@ import {
   CTA,
   Hero,
   Icon,
+  LINKEDIN_URL,
   type IconName,
   SectionHead,
   WHATSAPP_DISPLAY,
@@ -337,6 +338,9 @@ function Footer() {
             </a>
             <a className="footer-email" href={`mailto:${CONTACT_EMAIL}`}>
               {CONTACT_EMAIL}
+            </a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+              LinkedIn
             </a>
             <span>Okada Junction, Katampe1 Mpape, Amac, Abuja, FCT</span>
           </div>

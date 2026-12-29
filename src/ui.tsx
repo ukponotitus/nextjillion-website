@@ -159,7 +159,8 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   );
 }
 
-export const CONTACT_EMAIL = "nextjillion.official@gmail.com";
+export const CONTACT_EMAIL = "info@nextjillion.com";
+export const LINKEDIN_URL = "https://www.linkedin.com/company/146976893/";
 export const WHATSAPP_DISPLAY = "+234 810 724 9563";
 export const whatsappLink = (text: string) =>
   `https://wa.me/2348107249563?text=${encodeURIComponent(text)}`;
