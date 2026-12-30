@@ -149,6 +149,7 @@ export function Leads() {
   const [leads, setLeads] = useState<Lead[] | null>(null);
   const [show, setShow] = useState<LeadStatus | "All">("All");
   const [problem, setProblem] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     // Keeps this page out of Google.
@@ -169,14 +170,17 @@ export function Leads() {
     setLeads(null);
   }
   async function load(withKey: string) {
+    setLoading(true);
+    setProblem("");
     try {
       const result = await call(withKey);
       sessionStorage.setItem(KEY, withKey);
       setKey(withKey);
       setLeads(result.leads);
-      setProblem("");
     } catch (e) {
       failed(e);
+    } finally {
+      setLoading(false);
     }
   }
   useEffect(() => {
@@ -209,7 +213,7 @@ export function Leads() {
         <form
           onSubmit={(e: FormEvent<HTMLFormElement>) => {
             e.preventDefault();
-            load(String(new FormData(e.currentTarget).get("password")));
+            load(String(new FormData(e.currentTarget).get("password")).trim());
           }}
         >
           <h1>Enquiries</h1>
@@ -217,8 +221,14 @@ export function Leads() {
             Team password
             <input name="password" type="password" autoComplete="current-password" required />
           </label>
-          <button className="submit-button" type="submit">
-            Open
+          <button className="submit-button" type="submit" disabled={loading} aria-live="polite">
+            {loading ? (
+              <>
+                <span className="spinner" aria-hidden="true" /> Opening…
+              </>
+            ) : (
+              "Open"
+            )}
           </button>
           {problem && (
             <div className="form-error" role="alert">
@@ -236,8 +246,13 @@ export function Leads() {
         <div className="leads-head">
           <h1>Enquiries</h1>
           <div>
-            <button type="button" className="text-button" onClick={() => load(key)}>
-              Refresh
+            <button
+              type="button"
+              className="text-button"
+              disabled={loading}
+              onClick={() => load(key)}
+            >
+              {loading ? "Refreshing…" : "Refresh"}
             </button>
             <button
               type="button"
