@@ -19,3 +19,7 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Local Cloudflare data and passwords
+.wrangler/
+.dev.vars

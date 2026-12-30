@@ -36,8 +36,8 @@ function HomeHero() {
         </motion.p>
         <motion.div className="hero-actions" {...line(0.44)}>
           <Button href="/contact">Discuss a project</Button>
-          <Button href="/services" secondary>
-            See our services
+          <Button href="/work" secondary>
+            See our work
           </Button>
         </motion.div>
         <div className="dots-spot" aria-hidden="true" />
@@ -134,17 +134,19 @@ function Mission() {
         </div>
         <div className="work-wall">
           <motion.figure style={{ y: up }}>
-            <img
-              src="/brand/demo-property-desktop.webp"
-              width="1600"
-              height="1000"
-              loading="lazy"
-              alt="Demo property website showing a house at dusk with a search box"
-            />
+            <a href="/work">
+              <img
+                src="/brand/demo-property-desktop.webp"
+                width="1600"
+                height="1000"
+                loading="lazy"
+                alt="Demo property website showing a house at dusk with a search box"
+              />
+            </a>
             <figcaption>Property website demo. Sample houses and prices.</figcaption>
           </motion.figure>
           <motion.figure style={{ y: down }}>
-            <a href="/products">
+            <a href="/work">
               <img
                 src="/brand/mindra-preview.png"
                 width="1200"
@@ -587,10 +589,10 @@ function AcademyPanel() {
             Nextjillion <span className="accent">Academy</span>
           </h2>
           <p>
-            Learn web development, data, design, marketing and AI through real projects, not only
-            theory.
+            We are preparing courses in web development, data, design, marketing and AI. Join the
+            list to hear when they open.
           </p>
-          <Button href="/academy">See the courses</Button>
+          <Button href="/academy">See upcoming courses</Button>
         </Rise>
         <div className="arc">
           <svg viewBox="0 0 1000 190" aria-hidden="true">
@@ -639,8 +641,8 @@ function WorkWithUs() {
               [
                 "book",
                 "You want to learn",
-                "Choose a course and build something real.",
-                "See the courses",
+                "Our courses are coming. Join the interest list.",
+                "See upcoming courses",
                 "/academy",
               ],
               [

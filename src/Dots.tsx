@@ -5,11 +5,24 @@ import { useReducedMotion } from "framer-motion";
  * A field of light points that fly together into a shape.
  * The canvas fills its section; the shape forms inside `.dots-spot`.
  */
-export type DotShape = "logo" | "horizon" | "code" | "play" | "cap" | "chat" | "house";
+export type DotShape =
+  | "logo"
+  | "horizon"
+  | "code"
+  | "play"
+  | "cap"
+  | "chat"
+  | "house"
+  | "window"
+  | "loop"
+  | "shield";
 
 const outlines: Record<Exclude<DotShape, "logo" | "horizon">, string> = {
   code: "M7.5 6 2 12l5.5 6M16.5 6 22 12l-5.5 6M13.8 4l-3.6 16",
   play: "M3 5h18v14H3zM10 8.7l5.6 3.3-5.6 3.3z",
+  window: "M2 4h20v16H2zM2 8.5h20M5 13h7M5 16.5h4M15 12.5h4v4h-4z",
+  loop: "M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5",
+  shield: "M12 2.5 20 5.5v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6zM8.3 12l2.6 2.6 4.9-5",
   cap: "M1.5 9.5 12 4.5l10.5 5L12 14.5zM6 11.8v4.7c3.5 3 8.5 3 12 0v-4.7M22.5 9.5v6",
   chat: "M3.5 4.5h17v12H11.5L7 20.5v-4H3.5zM8 9h8M8 12.3h5.5",
   house: "M2 11.5 12 3.5l10 8M5 9.5V20.5h14V9.5M9.8 20.5v-6.5h4.4v6.5",

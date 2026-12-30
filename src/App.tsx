@@ -1,12 +1,17 @@
-import { FormEvent, ReactNode, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "framer-motion";
+import { ContactForm, InterestForm } from "./EnquiryForm";
 import { Home } from "./Home";
+import { Leads } from "./Leads";
+import { Privacy, Terms } from "./Legal";
+import { PackagePage, PackageRows, packages } from "./packages";
 import {
   Button,
   CONTACT_EMAIL,
   CTA,
   Hero,
   Icon,
+  FOUNDER_LINKEDIN_URL,
   LINKEDIN_URL,
   type IconName,
   SectionHead,
@@ -14,12 +19,13 @@ import {
   serviceList,
   whatsappLink,
 } from "./ui";
+import { Work } from "./Work";
 
 const nav = [
   ["Home", "/"],
   ["About", "/about"],
   ["Services", "/services"],
-  ["Products", "/products"],
+  ["Our work", "/work"],
   ["Academy", "/academy"],
   ["Contact", "/contact"],
 ];
@@ -83,7 +89,6 @@ const courses = [
     category: "Web Development",
     title: "Frontend Web Development",
     desc: "Build polished, responsive interfaces with HTML, CSS, JavaScript and React.",
-    instructor: "Instructor to be announced",
     level: "Beginner",
     duration: "10 weeks",
     tone: "blue",
@@ -93,7 +98,6 @@ const courses = [
     category: "Web Development",
     title: "Backend Web Development",
     desc: "Create APIs, databases and server-side applications built for real products.",
-    instructor: "Instructor to be announced",
     level: "Intermediate",
     duration: "10 weeks",
     tone: "cyan",
@@ -103,7 +107,6 @@ const courses = [
     category: "Data Analysis",
     title: "Data Analysis Foundations",
     desc: "Turn raw data into useful insights with spreadsheets, SQL and visualisation.",
-    instructor: "Instructor to be announced",
     level: "Beginner",
     duration: "8 weeks",
     tone: "violet",
@@ -113,7 +116,6 @@ const courses = [
     category: "Graphic Design",
     title: "Graphic Design Essentials",
     desc: "Learn visual hierarchy, typography, colour and practical brand design.",
-    instructor: "Instructor to be announced",
     level: "Beginner",
     duration: "6 weeks",
     tone: "navy",
@@ -123,7 +125,6 @@ const courses = [
     category: "Digital Marketing",
     title: "Digital Marketing Strategy",
     desc: "Plan campaigns, understand audiences and measure meaningful marketing results.",
-    instructor: "Instructor to be announced",
     level: "Beginner",
     duration: "6 weeks",
     tone: "coral",
@@ -133,7 +134,6 @@ const courses = [
     category: "Programming",
     title: "Python Programming",
     desc: "Learn programming fundamentals and build useful applications with Python.",
-    instructor: "Instructor to be announced",
     level: "Beginner",
     duration: "8 weeks",
     tone: "green",
@@ -143,7 +143,6 @@ const courses = [
     category: "Artificial Intelligence",
     title: "Applied AI Essentials",
     desc: "Understand modern AI concepts and use intelligent tools responsibly.",
-    instructor: "Instructor to be announced",
     level: "Intermediate",
     duration: "5 weeks",
     tone: "violet",
@@ -153,7 +152,6 @@ const courses = [
     category: "Product Design",
     title: "UI/UX & Product Design",
     desc: "Research, structure and design digital experiences people can use with confidence.",
-    instructor: "Instructor to be announced",
     level: "Beginner",
     duration: "8 weeks",
     tone: "amber",
@@ -216,7 +214,7 @@ function CourseCard({ course }: { course: (typeof courses)[0] }) {
       whileHover={{ y: -7 }}
     >
       <div className={`course-art ${course.tone}`}>
-        <span>Sample course</span>
+        <span>Coming soon</span>
         <Icon
           name={
             courseCategories.find((category) => category.name === course.category)?.icon || "code"
@@ -236,13 +234,13 @@ function CourseCard({ course }: { course: (typeof courses)[0] }) {
           </span>
           <span>
             <Icon name="clock" size={15} />
-            {course.duration}
+            {course.duration} planned
           </span>
         </div>
         <div className="course-footer">
-          <span>{course.instructor}</span>
+          <span>Not open yet</span>
           <a href={`/academy/courses/${course.slug}`}>
-            View course <Icon name="arrow" size={16} />
+            Join the list <Icon name="arrow" size={16} />
           </a>
         </div>
       </div>
@@ -315,13 +313,21 @@ function Footer() {
             <h4>Company</h4>
             <a href="/about">About</a>
             <a href="/services">Services</a>
-            <a href="/technology">Technology</a>
-            <a href="/real-estate">For real estate</a>
+            <a href="/work">Our work</a>
             <a href="/products">Products</a>
+            <a href="/technology">Technology</a>
+          </div>
+          <div>
+            <h4>Packages</h4>
+            {packages.map((item) => (
+              <a href={item.path} key={item.path}>
+                {item.name}
+              </a>
+            ))}
           </div>
           <div>
             <h4>Academy</h4>
-            <a href="/academy">All courses</a>
+            <a href="/academy">Upcoming courses</a>
             <a href="/academy/categories/web-development">Web development</a>
             <a href="/academy/categories/data-analysis">Data analysis</a>
             <a href="/academy/categories/graphic-design">Graphic design</a>
@@ -342,14 +348,14 @@ function Footer() {
             <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
               LinkedIn
             </a>
-            <span>Okada Junction, Katampe1 Mpape, Amac, Abuja, FCT</span>
+            <span>Okada Junction, Katampe 1, Mpape, Abuja, FCT</span>
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Nextjillion. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Nextjillion Limited. RC 10009561.</span>
           <div>
-            <a href="#">Privacy policy</a>
-            <a href="#">Terms of service</a>
+            <a href="/privacy">Privacy policy</a>
+            <a href="/terms">Terms of service</a>
           </div>
         </div>
       </div>
@@ -401,6 +407,38 @@ function About() {
         </div>
       </section>
       <section className="section soft">
+        <div className="container founder">
+          <motion.img
+            src="/brand/ukpono-titus.webp"
+            width="1000"
+            height="1000"
+            alt="Ukpono Titus, founder and CEO of Nextjillion"
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          />
+          <div>
+            <h2>
+              Ukpono Titus <span className="accent">Founder and CEO</span>
+            </h2>
+            <p>
+              Ukpono is a software engineer and educator in Abuja, and leads the work on Mindra, our
+              content product. Ukpono started Nextjillion to build useful technology and to teach
+              the skills behind it.
+            </p>
+            <p>
+              Nextjillion is a team of five: two developers, a data analyst and two people in
+              marketing and sales. Most of the team works remotely, and we have someone in Abuja who
+              can meet you.
+            </p>
+            <Button href={FOUNDER_LINKEDIN_URL} external secondary>
+              Ukpono on LinkedIn
+            </Button>
+          </div>
+        </div>
+      </section>
+      <section className="section">
         <div className="container mission-grid">
           <article>
             <span>Mission</span>
@@ -418,7 +456,7 @@ function About() {
           </article>
         </div>
       </section>
-      <section className="section">
+      <section className="section soft">
         <div className="container">
           <SectionHead title="Values for work that matters." />
           <div className="value-list">
@@ -453,8 +491,8 @@ function About() {
               </article>
               <article className="product">
                 <span className="mindra-mini">m</span>
-                <h3>Mindra</h3>
-                <p>An owned AI content product within our portfolio.</p>
+                <h3>Products</h3>
+                <p>Mindra and Automate NG, built by our team.</p>
               </article>
               <article>
                 <Icon name="book" />
@@ -595,7 +633,7 @@ function Services() {
                             </Button>
                             {service.id === "training" && (
                               <Button href="/academy" secondary>
-                                See the courses
+                                See upcoming courses
                               </Button>
                             )}
                           </div>
@@ -621,15 +659,12 @@ function Services() {
         </div>
       </section>
       <section className="section soft">
-        <div className="container services-estate">
-          <h2>Do you sell or rent property?</h2>
-          <div>
-            <p>
-              We have one package for real estate companies: a property website, WhatsApp enquiries,
-              a follow-up list and a monthly report.
-            </p>
-            <Button href="/real-estate">See the real estate package</Button>
-          </div>
+        <div className="container">
+          <SectionHead
+            title="Ready packages."
+            copy="See what is included, how long it takes and how to get a price."
+          />
+          <PackageRows />
         </div>
       </section>
       <section className="section">
@@ -637,7 +672,7 @@ function Services() {
           <SectionHead title="How we start" />
           <ol className="services-steps">
             {[
-              ["Tell us the problem", "Send a WhatsApp message or fill in the contact form."],
+              ["Tell us the problem", "Fill in the contact form or send a WhatsApp message."],
               ["Agree the work and price", "You get both in writing before we begin."],
               ["See it as we build", "You check the work and ask for changes before it goes live."],
             ].map(([title, text], i) => (
@@ -702,8 +737,8 @@ function Technology() {
         text="From web and mobile applications to AI-powered systems, we help organisations transform ideas and operational challenges into useful digital solutions."
       >
         <Button href="/contact">Discuss your project</Button>
-        <Button href="/real-estate" secondary>
-          For real estate companies
+        <Button href="/work" secondary>
+          See our work
         </Button>
       </Hero>
       <section className="section">
@@ -758,73 +793,6 @@ function Technology() {
   );
 }
 
-function RealEstate() {
-  const enquiry = whatsappLink(
-    "Hello Nextjillion, I run a real estate company and I’d like to see a demo.",
-  );
-  return (
-    <>
-      <Hero
-        shape="house"
-        title="Never lose"
-        accent="a property enquiry."
-        text="We set up a property listing website, WhatsApp enquiry capture and a simple monthly report, so you can see every enquiry and follow it up."
-      >
-        <Button href={enquiry} external>
-          Ask for a demo
-        </Button>
-        <Button href="/contact" secondary>
-          Send an enquiry
-        </Button>
-      </Hero>
-      <section className="section">
-        <div className="container">
-          <SectionHead
-            title="One setup, from listing to follow-up."
-            copy="Everything is set up for you and explained to your team."
-          />
-          <div className="detailed-services">
-            {[
-              [
-                "Property listing website",
-                "Your properties with photos, price, location and a clear way to enquire on each one.",
-                "globe",
-              ],
-              [
-                "WhatsApp enquiry capture",
-                "Buyers message you from a listing, and the message says which property they want.",
-                "phone",
-              ],
-              [
-                "Follow-up list",
-                "Enquiries kept in one place, so your team knows who still needs a reply.",
-                "check",
-              ],
-              [
-                "Monthly lead report",
-                "See how many enquiries came in, where they came from and which properties drew interest.",
-                "signal",
-              ],
-            ].map(([title, text, icon], i) => (
-              <article key={title}>
-                <span>0{i + 1}</span>
-                <div className="detail-icon">
-                  <Icon name={icon as IconName} size={28} />
-                </div>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-      <CTA />
-    </>
-  );
-}
-
 function Products() {
   return (
     <>
@@ -864,12 +832,11 @@ function Products() {
       </section>
       <section className="product-future">
         <div className="container">
-          <span>OUR PRODUCT PORTFOLIO</span>
-          <h2>Built to expand with the problems we solve.</h2>
-          <p>
-            Mindra is our first featured product. This portfolio is intentionally designed to
-            welcome future Nextjillion products without diluting the parent brand.
-          </p>
+          <h2>We also built Automate NG.</h2>
+          <p>It answers common WhatsApp messages and saves new contacts for the team.</p>
+          <div className="product-future-action">
+            <Button href="/work">See all our work</Button>
+          </div>
         </div>
       </section>
       <CTA />
@@ -896,15 +863,18 @@ function Academy() {
         shape="cap"
         title="Build skills"
         accent="that move you forward."
-        text="Learn technology through practical courses designed to help you understand concepts, develop useful skills and build real-world projects."
+        text="We are preparing practical online courses. They are not open yet. Join the interest list and we will tell you when one has a date and a price."
       >
-        <Button href="#catalogue">Explore courses</Button>
+        <Button href="#interest">Join the interest list</Button>
+        <Button href="#catalogue" secondary>
+          See what is coming
+        </Button>
       </Hero>
       <section className="section" id="catalogue">
         <div className="container">
           <SectionHead
             title="Choose a direction. Build practical ability."
-            copy="Each learning area has its own page, giving every discipline room for focused courses and future learning paths."
+            copy="These are the subjects we plan to teach."
           />
           <div className="category-page-grid">
             {courseCategories.map((category) => (
@@ -920,8 +890,8 @@ function Academy() {
           </div>
           <div className="split-head">
             <SectionHead
-              title="Find your next learning path."
-              copy="Prototype courses below demonstrate the catalogue experience and can be replaced when final course content is supplied."
+              title="Upcoming courses."
+              copy="The levels and lengths below are plans and may change before a course opens."
             />
             <div className="search-box">
               <Icon name="search" size={18} />
@@ -957,7 +927,7 @@ function Academy() {
       </section>
       <section className="section dark-section benefits">
         <div className="container">
-          <SectionHead title="Learning designed for doing." />
+          <SectionHead title="How we want to teach." />
           <div className="benefit-grid">
             {[
               "Practical, project-based learning",
@@ -975,8 +945,25 @@ function Academy() {
           </div>
         </div>
       </section>
-      <CTA />
+      <Interest />
     </>
+  );
+}
+
+function Interest({ course }: { course?: string }) {
+  return (
+    <section className="section" id="interest">
+      <div className="container interest">
+        <div>
+          <h2>Be the first to know.</h2>
+          <p>
+            Joining is free, and you do not have to pay or enrol later. Your choice helps us decide
+            which course to prepare first.
+          </p>
+        </div>
+        <InterestForm courses={courses.map((item) => item.title)} course={course} />
+      </div>
+    </section>
   );
 }
 
@@ -999,27 +986,21 @@ function CategoryPage({ slug }: { slug: string }) {
             </div>
             <h1>{category.name}</h1>
             <p>{category.description}</p>
-            <Button href="#category-courses">Browse courses</Button>
+            <Button href="#interest">Join the interest list</Button>
           </div>
         </div>
       </section>
       <section className="section" id="category-courses">
         <div className="container">
           <SectionHead
-            title={`Learn ${category.name.toLowerCase()} by building.`}
-            copy="These editable course pages demonstrate how this learning area can grow as final curriculum and instructor details are supplied."
+            title="Upcoming courses."
+            copy="The level and length are plans and may change before a course opens."
           />
           <div className="course-grid">
             {categoryCourses.map((course) => (
               <CourseCard key={course.slug} course={course} />
             ))}
           </div>
-          {categoryCourses.length === 1 && (
-            <div className="category-coming">
-              More {category.name.toLowerCase()} courses can be added here without redesigning the
-              academy.
-            </div>
-          )}
         </div>
       </section>
       <section className="section soft">
@@ -1036,36 +1017,15 @@ function CategoryPage({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
-      <CTA />
+      <Interest course={categoryCourses.length === 1 ? categoryCourses[0].title : ""} />
     </>
   );
 }
 
 function CourseDetail({ slug }: { slug: string }) {
-  const course = courses.find((c) => c.slug === slug) || courses[0];
-  const modules = [
-    [
-      "Getting Started",
-      "Set up your tools and understand the core ideas behind the course.",
-      "4 lessons",
-    ],
-    [
-      "Core Concepts",
-      "Build a strong understanding through guided practical exercises.",
-      "6 lessons",
-    ],
-    [
-      "Applying Your Skills",
-      "Use what you have learned to solve structured challenges.",
-      "5 lessons",
-    ],
-    [
-      "Practical Project",
-      "Bring the skills together in a complete portfolio-ready project.",
-      "4 lessons",
-    ],
-  ];
-  const [open, setOpen] = useState(0);
+  const course = courses.find((c) => c.slug === slug);
+  if (!course) return <NotFound />;
+  const category = courseCategories.find((item) => item.name === course.category);
   return (
     <>
       <section className="course-hero">
@@ -1073,116 +1033,33 @@ function CourseDetail({ slug }: { slug: string }) {
           <div className="breadcrumbs">
             <a href="/academy">Academy</a>
             <span>/</span>
-            <a
-              href={`/academy/categories/${courseCategories.find((item) => item.name === course.category)?.slug}`}
-            >
-              {course.category}
-            </a>
+            <a href={`/academy/categories/${category?.slug}`}>{course.category}</a>
           </div>
-          <div className="course-hero-grid">
-            <div>
-              <h1>{course.title}</h1>
-              <p>
-                {course.desc} This page is an editable prototype until final curriculum and
-                enrolment details are supplied.
-              </p>
-              <div className="course-hero-meta">
-                <span>
-                  <Icon name="signal" />
-                  {course.level}
-                </span>
-                <span>
-                  <Icon name="clock" />
-                  {course.duration}
-                </span>
-                <span>
-                  <Icon name="globe" />
-                  Online
-                </span>
-              </div>
-              <Button href="#enrol">Enrol now</Button>
-            </div>
-            <div className={`course-video ${course.tone}`}>
-              <button aria-label="Play course introduction placeholder">
-                <Icon name="play" size={48} />
-              </button>
-              <span>Course introduction placeholder</span>
-            </div>
+          <h1>{course.title}</h1>
+          <p>
+            {course.desc} This course is not open yet. The details below are our plan and may
+            change.
+          </p>
+          <div className="course-hero-meta">
+            <span>
+              <Icon name="signal" />
+              {course.level}
+            </span>
+            <span>
+              <Icon name="clock" />
+              About {course.duration}
+            </span>
+            <span>
+              <Icon name="globe" />
+              Online
+            </span>
           </div>
         </div>
       </section>
-      <section className="section">
-        <div className="container course-layout">
-          <main>
-            <SectionHead title="What you’ll learn." />
-            <p>
-              This sample course is structured to turn foundational understanding into practical
-              ability through guided exercises and a complete project.
-            </p>
-            <div className="outcomes">
-              {[
-                "Understand the course’s core concepts",
-                "Apply skills through focused exercises",
-                "Build a practical end-to-end project",
-                "Develop a foundation for further learning",
-              ].map((x) => (
-                <div key={x}>
-                  <Icon name="check" size={18} />
-                  {x}
-                </div>
-              ))}
-            </div>
-            <div className="curriculum">
-              <SectionHead title="Course modules." />
-              <div>
-                {modules.map((m, i) => (
-                  <article key={m[0]} className={open === i ? "open" : ""}>
-                    <button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}>
-                      <span>0{i + 1}</span>
-                      <div>
-                        <h3>{m[0]}</h3>
-                        <small>{m[2]}</small>
-                      </div>
-                      <Icon name="chevron" />
-                    </button>
-                    {open === i && <p>{m[1]}</p>}
-                  </article>
-                ))}
-              </div>
-            </div>
-          </main>
-          <aside id="enrol">
-            <span>Course details</span>
-            <dl>
-              <div>
-                <dt>Instructor</dt>
-                <dd>{course.instructor}</dd>
-              </div>
-              <div>
-                <dt>Level</dt>
-                <dd>{course.level}</dd>
-              </div>
-              <div>
-                <dt>Duration</dt>
-                <dd>{course.duration}</dd>
-              </div>
-              <div>
-                <dt>Format</dt>
-                <dd>Online learning</dd>
-              </div>
-              <div>
-                <dt>Price</dt>
-                <dd>To be announced</dd>
-              </div>
-            </dl>
-            <Button href="/contact">Enquire to enrol</Button>
-            <small>Enrolment is not yet connected to a learning platform.</small>
-          </aside>
-        </div>
-      </section>
+      <Interest course={course.title} />
       <section className="section soft">
         <div className="container">
-          <SectionHead title="Related sample courses." />
+          <SectionHead title="Other upcoming courses." />
           <div className="course-grid">
             {courses
               .filter((c) => c.slug !== course.slug)
@@ -1198,50 +1075,13 @@ function CourseDetail({ slug }: { slug: string }) {
 }
 
 function Contact() {
-  const [status, setStatus] = useState<"idle" | "whatsapp" | "email" | "error">("idle");
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const next: Record<string, string> = {};
-    ["name", "email", "type", "subject", "message"].forEach((k) => {
-      if (!String(form.get(k) || "").trim()) next[k] = "This field is required.";
-    });
-    if (form.get("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(form.get("email"))))
-      next.email = "Enter a valid email address.";
-    setErrors(next);
-    if (Object.keys(next).length) {
-      setStatus("error");
-      return;
-    }
-    const value = (key: string) => String(form.get(key) || "").trim();
-    const body = [
-      `Name: ${value("name")}`,
-      `Email: ${value("email")}`,
-      value("organisation") ? `Organisation: ${value("organisation")}` : null,
-      `Enquiry type: ${value("type")}`,
-      `Subject: ${value("subject")}`,
-      "",
-      value("message"),
-    ]
-      .filter((line) => line !== null)
-      .join("\n");
-    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
-    if (submitter?.value === "email") {
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(value("subject"))}&body=${encodeURIComponent(body)}`;
-      setStatus("email");
-    } else {
-      window.open(whatsappLink(body), "_blank", "noopener");
-      setStatus("whatsapp");
-    }
-  }
   return (
     <>
       <Hero
         shape="chat"
         title="Let’s create"
         accent="something meaningful."
-        text="Whether you’re looking to build a software solution, explore a partnership or learn with Nextjillion Academy, we’d like to hear from you."
+        text="Tell us what your business needs. We save every message and give you a reference number."
       />
       <section className="section contact-section">
         <div className="container">
@@ -1252,25 +1092,28 @@ function Contact() {
                 "Business & software",
                 "Web and mobile development, AI, automation and technology solutions.",
                 "Discuss a project",
+                "#contact-form",
               ],
               [
                 "book",
                 "Academy enquiries",
-                "Help with online courses, learning paths and enrolment.",
-                "Ask about courses",
+                "Our courses are being prepared. Join the interest list.",
+                "See upcoming courses",
+                "/academy",
               ],
               [
                 "users",
                 "Partnerships",
                 "Collaboration and strategic partnership opportunities.",
                 "Explore partnerships",
+                "#contact-form",
               ],
-            ].map(([icon, a, b, c]) => (
+            ].map(([icon, a, b, c, href]) => (
               <article key={a}>
                 <Icon name={icon as IconName} />
                 <h3>{a}</h3>
                 <p>{b}</p>
-                <a href="#contact-form">
+                <a href={href}>
                   {c}
                   <Icon name="arrow" size={16} />
                 </a>
@@ -1281,8 +1124,8 @@ function Contact() {
             <div>
               <h2>Tell us what you’re thinking.</h2>
               <p>
-                Tell us what you want to build, learn or explore. Your message opens in WhatsApp or
-                your email app, ready for you to send.
+                Write to us here and your message goes straight to our enquiry list. You will see a
+                reference number when it arrives.
               </p>
               <div className="contact-note">
                 <Icon name="phone" />
@@ -1308,59 +1151,11 @@ function Contact() {
                 <Icon name="compass" />
                 <div>
                   <b>Registered company address</b>
-                  <span>Okada Junction, Katampe1 Mpape, Amac, Abuja, FCT</span>
+                  <span>Okada Junction, Katampe 1, Mpape, Abuja, FCT</span>
                 </div>
               </div>
             </div>
-            <form onSubmit={submit} noValidate>
-              <div className="field-row">
-                <Field name="name" label="Full name" error={errors.name} />
-                <Field name="email" label="Email address" type="email" error={errors.email} />
-              </div>
-              <Field name="organisation" label="Organisation" optional />
-              <label className={errors.type ? "invalid" : ""}>
-                Enquiry type
-                <select name="type" defaultValue="">
-                  <option value="" disabled>
-                    Select an enquiry type
-                  </option>
-                  {serviceList.map((service) => (
-                    <option key={service.id}>{service.title}</option>
-                  ))}
-                  <option>Real Estate Package</option>
-                  <option>Partnership</option>
-                  <option>General Enquiry</option>
-                </select>
-                {errors.type && <small>{errors.type}</small>}
-              </label>
-              <Field name="subject" label="Subject" error={errors.subject} />
-              <label className={errors.message ? "invalid" : ""}>
-                Message
-                <textarea name="message" rows={5} placeholder="How can we help?" />
-                {errors.message && <small>{errors.message}</small>}
-              </label>
-              <div className="submit-row">
-                <button className="submit-button" type="submit" value="whatsapp">
-                  Send on WhatsApp
-                  <Icon name="phone" size={18} />
-                </button>
-                <button className="submit-button submit-secondary" type="submit" value="email">
-                  Send by email
-                  <Icon name="mail" size={18} />
-                </button>
-              </div>
-              {(status === "whatsapp" || status === "email") && (
-                <div className="form-success" role="status">
-                  {status === "whatsapp"
-                    ? "Your message is ready in WhatsApp. Press send there to reach us."
-                    : "Your message is ready in your email app. Press send there to reach us."}{" "}
-                  If nothing opened, message {WHATSAPP_DISPLAY} or email {CONTACT_EMAIL}.
-                </div>
-              )}
-              {status === "error" && Object.keys(errors).length > 0 && (
-                <div className="form-error">Please review the highlighted fields.</div>
-              )}
-            </form>
+            <ContactForm />
           </div>
         </div>
       </section>
@@ -1368,39 +1163,29 @@ function Contact() {
   );
 }
 
-function Field({
-  name,
-  label,
-  type = "text",
-  optional,
-  error,
-}: {
-  name: string;
-  label: string;
-  type?: string;
-  optional?: boolean;
-  error?: string;
-}) {
-  return (
-    <label className={error ? "invalid" : ""}>
-      {label}
-      {optional && <span> (optional)</span>}
-      <input name={name} type={type} />
-      {error && <small>{error}</small>}
-    </label>
-  );
-}
-
 function NotFound() {
   return (
     <section className="not-found">
       <span>404</span>
-      <h1>This page is still taking shape.</h1>
-      <p>The page you’re looking for doesn’t exist.</p>
+      <h1>We could not find that page.</h1>
+      <p>Check the address, or start again from the home page.</p>
       <Button href="/">Return home</Button>
     </section>
   );
 }
+
+const titles: Record<string, string> = {
+  "/about": "About",
+  "/services": "Services",
+  "/work": "Our Work",
+  "/products": "Products",
+  "/technology": "Technology",
+  "/academy": "Academy",
+  "/contact": "Contact",
+  "/privacy": "Privacy Policy",
+  "/terms": "Terms of Service",
+  "/leads": "Enquiries",
+};
 
 function App() {
   const [path, setPath] = useState(window.location.pathname);
@@ -1411,15 +1196,14 @@ function App() {
       document.title = "Nextjillion — Building Technology. Developing People.";
       return;
     }
-    const pageName = path.startsWith("/academy/courses/")
-      ? "Course Details"
-      : path === "/real-estate"
-        ? "For Real Estate Companies"
-        : path
-            .split("/")
-            .filter(Boolean)
-            .map((part) => part[0].toUpperCase() + part.slice(1))
-            .join(" · ");
+    const course = courses.find((item) => path === `/academy/courses/${item.slug}`);
+    const area = courseCategories.find((item) => path === `/academy/categories/${item.slug}`);
+    const pageName =
+      course?.title ??
+      area?.name ??
+      packages.find((item) => item.path === path)?.name ??
+      titles[path] ??
+      "Page not found";
     document.title = `${pageName} — Nextjillion`;
   }, [path]);
   useEffect(() => {
@@ -1445,12 +1229,12 @@ function App() {
       window.removeEventListener("popstate", pop);
     };
   }, []);
+  const packageItem = packages.find((item) => item.path === path);
   let page: ReactNode;
   if (path === "/") page = <Home />;
   else if (path === "/about") page = <About />;
   else if (path === "/services") page = <Services />;
   else if (path === "/technology") page = <Technology />;
-  else if (path === "/real-estate") page = <RealEstate />;
   else if (path === "/products") page = <Products />;
   else if (path === "/academy") page = <Academy />;
   else if (path.startsWith("/academy/courses/"))
@@ -1458,6 +1242,11 @@ function App() {
   else if (path.startsWith("/academy/categories/"))
     page = <CategoryPage slug={path.split("/").pop() || ""} />;
   else if (path === "/contact") page = <Contact />;
+  else if (path === "/work") page = <Work />;
+  else if (path === "/privacy") page = <Privacy />;
+  else if (path === "/terms") page = <Terms />;
+  else if (path === "/leads") page = <Leads />;
+  else if (packageItem) page = <PackagePage item={packageItem} />;
   else page = <NotFound />;
   return (
     <MotionConfig reducedMotion="user">
@@ -1475,7 +1264,7 @@ function App() {
         </motion.main>
       </AnimatePresence>
       <Footer />
-      <WhatsAppButton />
+      {path !== "/leads" && <WhatsAppButton />}
     </MotionConfig>
   );
 }
