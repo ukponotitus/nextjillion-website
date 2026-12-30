@@ -3108,10 +3108,12 @@ footer {
 .founder {
   display: grid;
   grid-template-columns: 0.8fr 1fr;
-  align-items: center;
+  align-items: start;
   gap: 80px;
 }
 .founder img {
+  position: sticky;
+  top: 112px;
   display: block;
   width: 100%;
   height: auto;
@@ -3124,8 +3126,21 @@ footer {
   margin-top: 20px;
   font-size: 18px;
 }
-.founder .button {
+.founder dl {
   margin-top: 32px;
+}
+.founder dl > div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 4px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.founder dt {
+  font-weight: 600;
+}
+.founder .button {
+  margin-top: 24px;
 }
 
 /* ---------- Forms ---------- */
@@ -3336,6 +3351,7 @@ footer {
     gap: 32px;
   }
   .founder img {
+    position: static;
     max-width: 520px;
   }
 }
@@ -3345,6 +3361,9 @@ footer {
   }
   .work-text {
     margin-top: 28px;
+  }
+  .founder dl > div {
+    grid-template-columns: 1fr;
   }
   .work-text ul,
   .package-list {

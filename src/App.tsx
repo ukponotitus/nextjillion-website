@@ -403,6 +403,10 @@ function About() {
               Together, they create a company that doesn’t simply deliver software—it grows the
               capability to imagine, build and improve what comes next.
             </p>
+            <p>
+              We are a team of five: two developers, a data analyst and two people in marketing and
+              sales. Most of the team works remotely, and we have someone in Abuja who can meet you.
+            </p>
           </div>
         </div>
       </section>
@@ -420,18 +424,49 @@ function About() {
           />
           <div>
             <h2>
-              Ukpono Titus <span className="accent">Founder and CEO</span>
+              Ukpono Titus <span className="accent">Founder, CEO and software engineer</span>
             </h2>
             <p>
-              Ukpono is a software engineer and educator in Abuja, and leads the work on Mindra, our
-              content product. Ukpono started Nextjillion to build useful technology and to teach
-              the skills behind it.
+              Ukpono Titus is a software engineer, technology entrepreneur, AI product builder and
+              educator based in Abuja, Nigeria. She has over four years of experience in software
+              development, and she cares most about technology that solves real problems.
             </p>
             <p>
-              Nextjillion is a team of five: two developers, a data analyst and two people in
-              marketing and sales. Most of the team works remotely, and we have someone in Abuja who
-              can meet you.
+              As founder and CEO of Nextjillion Limited, she leads the development of our products.
+              She combines software engineering, artificial intelligence and automation to make
+              practical tools for businesses and individuals.
             </p>
+            <p>
+              One of her key projects is Mindra, an AI-powered content creation and social media
+              platform. It helps creators, businesses and organisations turn their ideas and
+              existing content into posts, videos and other digital content.
+            </p>
+            <p>
+              She is also committed to technology education. Through teaching, mentoring and
+              curriculum development, she helps new developers understand programming, gain
+              practical engineering skills and build real projects.
+            </p>
+            <p>
+              She believes technology should solve meaningful problems, create opportunities and
+              make people’s lives and work better. That is the company she is building with
+              Nextjillion.
+            </p>
+            <dl>
+              <div>
+                <dt>Builds with</dt>
+                <dd>
+                  Python, Django, React, Next.js, TypeScript, REST APIs, databases and cloud
+                  services
+                </dd>
+              </div>
+              <div>
+                <dt>Works on in AI</dt>
+                <dd>
+                  Large language models, retrieval-augmented generation (RAG), AI agents and
+                  generative media
+                </dd>
+              </div>
+            </dl>
             <Button href={FOUNDER_LINKEDIN_URL} external secondary>
               Ukpono on LinkedIn
             </Button>
