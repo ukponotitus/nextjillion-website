@@ -428,7 +428,7 @@ function About() {
             </h2>
             <p>
               Ukpono Titus is a software engineer, technology entrepreneur, AI product builder and
-              educator based in Abuja, Nigeria. She has over four years of experience in software
+              educator based in Abuja, Nigeria. She has over five years of experience in software
               development, and she cares most about technology that solves real problems.
             </p>
             <p>
