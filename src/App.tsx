@@ -546,8 +546,9 @@ function About() {
 function Services() {
   const [openId, setOpenId] = useState(
     () =>
-      serviceList.find((service) => `#${service.id}` === window.location.hash)?.id ??
-      serviceList[0].id,
+      serviceList.find(
+        (service) => typeof window !== "undefined" && `#${service.id}` === window.location.hash,
+      )?.id ?? serviceList[0].id,
   );
   useEffect(() => {
     let timer = 0;
@@ -1209,37 +1210,85 @@ function NotFound() {
   );
 }
 
-const titles: Record<string, string> = {
-  "/about": "About",
-  "/services": "Services",
-  "/work": "Our Work",
-  "/products": "Products",
-  "/technology": "Technology",
-  "/academy": "Academy",
-  "/contact": "Contact",
-  "/privacy": "Privacy Policy",
-  "/terms": "Terms of Service",
-  "/leads": "Enquiries",
+/* What search engines and shared links show for each page. */
+const pageDetails: Record<string, [title: string, description: string]> = {
+  "/": [
+    "Nextjillion | Websites, Software and AI Company in Abuja",
+    "Nextjillion is a technology company in Abuja, Nigeria. We build websites, business software, mobile apps and automation, and teach practical technology skills.",
+  ],
+  "/about": [
+    "About",
+    "Nextjillion Limited is a technology company in Abuja, Nigeria, founded by software engineer Ukpono Titus. Meet the founder and the team.",
+  ],
+  "/services": [
+    "Services",
+    "Websites, business software, mobile apps, AI and automation from Nextjillion in Abuja. See what we do and ask for a price in writing.",
+  ],
+  "/work": [
+    "Our Work",
+    "See what Nextjillion has built: Mindra, Automate NG and a property website demo you can open and test on your phone.",
+  ],
+  "/products": [
+    "Products",
+    "Digital products made and run by Nextjillion, including Mindra, an AI-powered content creation and social media platform.",
+  ],
+  "/technology": [
+    "Technology",
+    "Nextjillion builds web and mobile applications and AI-powered systems for organisations in Nigeria.",
+  ],
+  "/academy": [
+    "Academy",
+    "Practical online technology courses from Nextjillion Academy. They are not open yet. Join the interest list and we will tell you when one is ready.",
+  ],
+  "/contact": [
+    "Contact",
+    "Contact Nextjillion in Abuja by form, WhatsApp, phone or email, and tell us what your business needs.",
+  ],
+  "/privacy": [
+    "Privacy Policy",
+    "How Nextjillion collects, uses, keeps and deletes your information.",
+  ],
+  "/terms": [
+    "Terms of Service",
+    "The terms for using the Nextjillion website and working with us.",
+  ],
+  "/leads": ["Enquiries", "Private page for the Nextjillion team."],
 };
 
-function App() {
-  const [path, setPath] = useState(window.location.pathname);
+export function pageInfo(path: string) {
+  const course = courses.find((item) => path === `/academy/courses/${item.slug}`);
+  const area = courseCategories.find((item) => path === `/academy/categories/${item.slug}`);
+  const packageItem = packages.find((item) => item.path === path);
+  const [name, description] = pageDetails[path] ??
+    (course && [course.title, `${course.desc} An upcoming course from Nextjillion Academy.`]) ??
+    (area && [
+      area.name,
+      `${area.description} An upcoming learning area at Nextjillion Academy.`,
+    ]) ??
+    (packageItem && [packageItem.name, packageItem.text]) ?? [
+      "Page not found",
+      "We could not find that page.",
+    ];
+  return { title: path === "/" ? name : `${name} | Nextjillion`, description };
+}
+
+/* Every page that gets its own file when the site is built (see prerender.ts). */
+export const mainPaths = [
+  ...Object.keys(pageDetails).filter((path) => path !== "/leads"),
+  ...packages.map((item) => item.path),
+];
+export const quietPaths = [
+  "/leads",
+  ...courses.map((item) => `/academy/courses/${item.slug}`),
+  ...courseCategories.map((item) => `/academy/categories/${item.slug}`),
+];
+
+function App({ startPath }: { startPath?: string }) {
+  const [path, setPath] = useState(() => startPath ?? window.location.pathname);
   const { scrollYProgress } = useScroll();
   const progressScale = useSpring(scrollYProgress, { stiffness: 130, damping: 24, mass: 0.25 });
   useEffect(() => {
-    if (path === "/") {
-      document.title = "Nextjillion — Building Technology. Developing People.";
-      return;
-    }
-    const course = courses.find((item) => path === `/academy/courses/${item.slug}`);
-    const area = courseCategories.find((item) => path === `/academy/categories/${item.slug}`);
-    const pageName =
-      course?.title ??
-      area?.name ??
-      packages.find((item) => item.path === path)?.name ??
-      titles[path] ??
-      "Page not found";
-    document.title = `${pageName} — Nextjillion`;
+    document.title = pageInfo(path).title;
   }, [path]);
   useEffect(() => {
     const click = (e: MouseEvent) => {

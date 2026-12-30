@@ -139,7 +139,9 @@ export function ContactForm() {
   const { state, ref, problem, send, reset } = useEnquiry();
   const [errors, setErrors] = useState<Fields>({});
   const [sent, setSent] = useState<Fields>({});
-  const asked = new URLSearchParams(window.location.search).get("for") ?? "";
+  const asked =
+    new URLSearchParams(typeof window === "undefined" ? "" : window.location.search).get("for") ??
+    "";
   const done = useRef<HTMLDivElement>(null);
 
   async function submit(e: FormEvent<HTMLFormElement>) {

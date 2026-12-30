@@ -1,6 +1,6 @@
 {
-  "title": "Nextjillion — Building Technology. Developing People.",
-  "description": "Websites, business software, mobile apps and automation for businesses in Nigeria. See our work and packages, and get a price in writing.",
+  "title": "Nextjillion | Websites, Software and AI Company in Abuja",
+  "description": "Nextjillion is a technology company in Abuja, Nigeria. We build websites, business software, mobile apps and automation, and teach practical technology skills.",
   "robots": {
     "index": true
   },
@@ -8,7 +8,7 @@
     "icon": "/favicon.png?v=2"
   },
   "openGraph": {
-    "image": "/brand/nextjillion-logo.png"
+    "image": "https://nextjillion.com/brand/nextjillion-logo.png"
   },
   "accessibility": {
     "addBypassLinks": false,

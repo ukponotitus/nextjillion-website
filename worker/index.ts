@@ -153,7 +153,17 @@ async function leads(request: Request, env: Env, id: string | undefined) {
 
 export default {
   async fetch(request: Request, env: Env, ctx: Context) {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    const { pathname } = url;
+    // One address for every page, so Google does not see the site twice.
+    if (
+      url.hostname === "www.nextjillion.com" ||
+      (url.hostname === "nextjillion.com" && url.protocol === "http:")
+    ) {
+      url.hostname = "nextjillion.com";
+      url.protocol = "https:";
+      return Response.redirect(url.href, 301);
+    }
     try {
       if (pathname === "/api/enquiries")
         return request.method === "POST"

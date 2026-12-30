@@ -145,7 +145,9 @@ function LeadRow({
 }
 
 export function Leads() {
-  const [key, setKey] = useState(() => sessionStorage.getItem(KEY) ?? "");
+  const [key, setKey] = useState(() =>
+    typeof window === "undefined" ? "" : (sessionStorage.getItem(KEY) ?? ""),
+  );
   const [leads, setLeads] = useState<Lead[] | null>(null);
   const [show, setShow] = useState<LeadStatus | "All">("All");
   const [problem, setProblem] = useState("");

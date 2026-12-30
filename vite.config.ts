@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import path from 'node:path'
 
+import { prerender } from './prerender.ts'
 import siteConfiguration from './.figma/make/site.json'
 
 
@@ -26,6 +27,8 @@ react(),
       figmaReactRefreshBoundaryFallback(),
       figmaMakeKitPlugin({ storiesGlob: '/src/**/*.stories.{ts,tsx,js,jsx}' }),
       figmaLinkedPackageSourcemaps(),
+      // Figma previews use one page; the real site gets one file per page.
+      mode === 'production' && !process.env.FIGMA_PUBLIC_URL && prerender(),
     ],
     resolve: {
       alias: {
