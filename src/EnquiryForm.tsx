@@ -1,4 +1,5 @@
 import { type FormEvent, useRef, useState } from "react";
+import { track } from "./analytics";
 import { ENQUIRY_LIMITS } from "./enquiry";
 import { packages } from "./packages";
 import { CONTACT_EMAIL, Icon, WHATSAPP_DISPLAY, serviceList, whatsappLink } from "./ui";
@@ -6,7 +7,7 @@ import { CONTACT_EMAIL, Icon, WHATSAPP_DISPLAY, serviceList, whatsappLink } from
 type Fields = Record<string, string>;
 
 /* Sends to our own enquiry list. "send" resolves to the reference, or null if it failed. */
-function useEnquiry() {
+function useEnquiry(event: "contact_form_sent" | "course_interest_sent") {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [ref, setRef] = useState("");
   const [problem, setProblem] = useState("");
@@ -23,6 +24,7 @@ function useEnquiry() {
       if (!response.ok) throw new Error(result.error);
       setRef(result.ref);
       setState("sent");
+      track(event, {});
     } catch (e) {
       // Our own messages are short sentences; anything else is a connection problem.
       const message = e instanceof Error && e.message.endsWith(".") ? e.message : "";
@@ -136,7 +138,7 @@ const needs = [
 ];
 
 export function ContactForm() {
-  const { state, ref, problem, send, reset } = useEnquiry();
+  const { state, ref, problem, send, reset } = useEnquiry("contact_form_sent");
   const [errors, setErrors] = useState<Fields>({});
   const [sent, setSent] = useState<Fields>({});
   const asked =
@@ -253,7 +255,7 @@ export function ContactForm() {
 }
 
 export function InterestForm({ courses, course = "" }: { courses: string[]; course?: string }) {
-  const { state, ref, problem, send } = useEnquiry();
+  const { state, ref, problem, send } = useEnquiry("course_interest_sent");
   const [errors, setErrors] = useState<Fields>({});
   const [sent, setSent] = useState<Fields>({});
 

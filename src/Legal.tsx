@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { CONTACT_EMAIL, WHATSAPP_DISPLAY, whatsappLink } from "./ui";
 
-const UPDATED = "29 December 2026";
+const UPDATED = "31 December 2026";
 const ADDRESS = "Okada Junction, Katampe 1, Mpape, Abuja, FCT, Nigeria";
 
 const Mail = () => <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
@@ -56,13 +56,20 @@ export function Privacy() {
           address and browser details to show you the website and to stop spam and attacks. We do
           not add your IP address to your enquiry.
         </li>
+        <li>
+          <strong>Visit information, only if you accept:</strong> the pages you open, how you found
+          us, your device and browser type, your approximate location, and whether you tapped a
+          WhatsApp link or sent a form. We do not send Google Analytics your name, phone number,
+          email address or message.
+        </li>
       </ul>
       <p>Please do not send passwords, bank card details or ID documents through the form.</p>
       <h2>Why we use it</h2>
       <p>
         We use your details to answer you, prepare a quote, or tell you when a course opens. We do
         this because you asked us to. We also keep a record of enquiries so that we can follow them
-        up. We do not sell your information, and we do not use it for adverts.
+        up. We use visit information to see which pages help people and to improve the website. We
+        do not sell your information, and we do not use it for adverts.
       </p>
       <h2>Who can see it</h2>
       <p>
@@ -76,6 +83,9 @@ export function Privacy() {
         </li>
         <li>
           <strong>Google (Gmail)</strong> receives our email, including a copy of each enquiry.
+        </li>
+        <li>
+          <strong>Google Analytics</strong> counts visits to this website, only if you accept.
         </li>
         <li>
           <strong>WhatsApp (Meta)</strong> carries messages if you choose to write to us there.
@@ -112,8 +122,14 @@ export function Privacy() {
       </p>
       <h2>Cookies</h2>
       <p>
-        We do not use advertising or tracking cookies on this website. Our hosting company may set a
-        cookie if it needs to check that a visitor is not a robot.
+        We ask before we use Google Analytics cookies. If you refuse, Google Analytics does not load
+        and the website works the same. If you accept, its cookies (their names start with “_ga”)
+        stay on your device for up to 12 months. We do not use advertising cookies.
+      </p>
+      <p>
+        We save your answer in your browser and ask again after 12 months. To change it at any time,
+        press “Cookie choice” at the bottom of any page. Our hosting company may also set a cookie
+        if it needs to check that a visitor is not a robot.
       </p>
       <h2>Children</h2>
       <p>

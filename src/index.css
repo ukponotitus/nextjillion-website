@@ -3395,3 +3395,74 @@ footer {
     gap: 0;
   }
 }
+
+/* ---------- Cookie choice ---------- */
+.cookie-choice {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 45;
+  width: min(420px, calc(100vw - 40px));
+  padding: 20px;
+  border-radius: 16px;
+  background: #101a30;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.55;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+.cookie-choice p {
+  margin: 0 0 16px;
+}
+.cookie-choice a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cookie-choice div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.cookie-choice button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: #f4f8ff;
+  color: #04070f;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cookie-choice button:hover {
+  background: #d5e2f7;
+}
+.cookie-choice button:focus-visible,
+.footer-bottom button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.footer-bottom button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.footer-bottom button:hover {
+  text-decoration: underline;
+}
+@media (max-width: 680px) {
+  .cookie-choice {
+    left: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+    padding: 16px;
+  }
+  body:has(.cookie-choice) .whatsapp-float {
+    display: none;
+  }
+  .footer-bottom div {
+    flex-wrap: wrap;
+  }
+}

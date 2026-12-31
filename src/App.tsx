@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "framer-motion";
+import { CookieChoice, CookieChoiceButton } from "./CookieChoice";
 import { ContactForm, InterestForm } from "./EnquiryForm";
 import { Home } from "./Home";
 import { Leads } from "./Leads";
@@ -356,6 +357,7 @@ function Footer() {
           <div>
             <a href="/privacy">Privacy policy</a>
             <a href="/terms">Terms of service</a>
+            <CookieChoiceButton />
           </div>
         </div>
       </div>
@@ -1297,10 +1299,14 @@ function App({ startPath }: { startPath?: string }) {
         !a ||
         a.target ||
         a.origin !== window.location.origin ||
+        // The private page always loads on its own, so analytics is never running there.
+        a.pathname === "/leads" ||
+        window.location.pathname === "/leads" ||
         (a.hash && a.pathname === window.location.pathname)
       )
         return;
       e.preventDefault();
+      document.title = pageInfo(a.pathname).title;
       history.pushState({}, "", a.href);
       setPath(window.location.pathname);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1349,6 +1355,7 @@ function App({ startPath }: { startPath?: string }) {
       </AnimatePresence>
       <Footer />
       {path !== "/leads" && <WhatsAppButton />}
+      {path !== "/leads" && <CookieChoice />}
     </MotionConfig>
   );
 }
